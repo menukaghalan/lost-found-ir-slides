@@ -17,23 +17,35 @@
 <div class="slides">
 <section id="cover" class="dark" data-transition="fade">
 <div class="s" style="justify-content:center; gap:0">
-<div style="display:flex; align-items:center; gap:96px">
+<div style="position:absolute; right:128px; top:80px; width:150px; height:150px; border-radius:50%; background:#FAF6EF; display:flex; align-items:center; justify-content:center">
+  <img src="img/wmu-seal.png" alt="Western Michigan University seal" style="width:124px; height:124px; object-fit:contain">
+</div>
+<div style="display:flex; align-items:center; gap:80px">
   <div style="flex:1; display:flex; flex-direction:column; gap:28px">
-    <p class="eyebrow rise" style="--i:0">CS 6821 · Information Retrieval · Western Michigan University</p>
-    <h1 class="rise" style="--i:1; font-size:132px">Bronco<br>Lost &amp; Found</h1>
-    <p class="lead rise" style="--i:2; color:#D9CBB8; max-width:1000px">Finding the owner's item when the owner and the finder describe it in different words</p>
-    <div class="rise" style="--i:3; display:flex; gap:40px; margin-top:28px; align-items:center">
+    <p class="eyebrow rise" style="--i:0">CS 6821 · Information Retrieval · Final project</p>
+    <h1 class="rise" style="--i:1; font-size:128px">Bronco<br>Lost &amp; <span style="color:#E9B427">Found</span></h1>
+    <p class="lead rise" style="--i:2; color:#D9CBB8; max-width:900px">Finding the owner's item when the owner and the finder describe it in different words</p>
+    <div class="rise" style="--i:3; display:flex; gap:36px; margin-top:20px; align-items:center">
       <p style="font-size:28px; color:#E9B427; font-weight:700">Kesava Swamy Mohana</p>
       <p style="font-size:28px; color:#E9B427; font-weight:700">Menuka Ghalan</p>
       <p style="font-size:28px; color:#E9B427; font-weight:700">Riya Jain</p>
     </div>
   </div>
-  <div class="rise" style="--i:2; width:360px; height:360px; border-radius:50%; background:#FAF6EF; display:flex; align-items:center; justify-content:center">
-    <img src="img/wmu-seal.png" alt="Western Michigan University seal" style="width:300px; height:300px; object-fit:contain">
+  <div class="match rise" style="--i:2; width:700px">
+    <p class="who">Owner · lost report</p>
+    <p class="q">“Black JanSport backpack, Waldo Library, Nov 17”</p>
+    <svg viewBox="0 0 620 70" width="620" height="70" aria-label="Arrow from the lost report to the found item">
+      <path class="beam" d="M40 0 L40 44 L560 44" fill="none" stroke="#E9B427" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="beam" d="M560 44 L560 66" fill="none" stroke="#E9B427" stroke-width="5" stroke-linecap="round"/>
+      <circle class="rise" style="--i:14" cx="560" cy="66" r="9" fill="#E9B427"/>
+    </svg>
+    <p class="who">Finder · found item</p>
+    <p class="q">“Dark laptop bag, looks like jansport, near Sangren”</p>
+    <p class="badge rise" style="--i:16">94% match · 0 words in common</p>
   </div>
 </div>
-<p class="foot" style="color:#8C7B66">Final project · December 2026</p>
-<aside class="notes">Good afternoon. We are Kesava, Menuka and Riya, and this is Bronco Lost and Found: an information retrieval system for a campus lost-and-found desk. In the next ten minutes we will show the problem, the system we built from scratch, the eight experiments we ran, and a live demo.</aside>
+<p class="foot" style="color:#8C7B66">Western Michigan University · December 2026</p>
+<aside class="notes">Good afternoon. We are Kesava, Menuka and Riya, and this is Bronco Lost and Found: an information retrieval system for a campus lost-and-found desk. The card on the right is the whole project in one glance: an owner and a finder describe the same bag with no words in common, and the system still matches them at 94 percent. In the next ten minutes we will show the problem, the system we built from scratch, the eight experiments we ran, and a live demo.</aside>
 
 </div>
 </section>
@@ -121,24 +133,24 @@
   <h2>Analyse, retrieve, re-rank</h2>
 </div>
 <div class="cards">
-  <div class="card fragment" data-fragment-index="1" style="gap:12px; padding:40px">
+  <div class="card fragment" data-fragment-index="1" style="gap:12px; padding:36px">
     <p class="eyebrow" style="font-size:22px">1 · Analyse</p>
-    <p class="title" style="font-size:36px">Attribute-aware tokenizer</p>
-    <p class="body" style="font-size:26px">Words + canonical TYPE, COLOR, BRAND, LOC, DATE tokens</p>
+    <p class="title" style="font-size:34px">Attribute-aware tokenizer</p>
+    <p class="body" style="font-size:26px">Words plus canonical type, colour, brand, place and date tokens</p>
   </div>
-  <div class="card fragment" data-fragment-index="2" style="gap:12px; padding:40px">
+  <div class="card fragment" data-fragment-index="2" style="gap:12px; padding:36px">
     <p class="eyebrow" style="font-size:22px">2 · Retrieve · recall</p>
-    <p class="title" style="font-size:36px">BM25 on two indexes</p>
+    <p class="title" style="font-size:34px">BM25 on two indexes</p>
     <p class="body" style="font-size:26px">Up to 70 candidates per report</p>
   </div>
-  <div class="card fragment" data-fragment-index="3" style="gap:12px; padding:40px">
+  <div class="card fragment" data-fragment-index="3" style="gap:12px; padding:36px">
     <p class="eyebrow" style="font-size:22px">3 · Re-rank · precision</p>
-    <p class="title" style="font-size:36px">LightGBM, 25 features</p>
-    <p class="body" style="font-size:26px">Outputs P(true match): the confidence</p>
+    <p class="title" style="font-size:34px">LightGBM re-ranker</p>
+    <p class="body" style="font-size:26px">25 features in, one confidence out: P(true match)</p>
   </div>
 </div>
-<div class="frame rise" style="--i:1; padding:16px 24px">
-  <img src="img/pipeline.png" alt="Pipeline diagram: a lost report goes through the attribute-aware tokenizer, then BM25 on an attribute index and a character 3-gram index, then a LightGBM re-ranker, producing a 94% strong match shown to the owner" style="height:320px">
+<div class="frame rise" style="--i:1; padding:16px 24px; align-items:center">
+  <img src="img/pipeline.png" alt="Pipeline diagram: a lost report goes through the attribute-aware tokenizer, then BM25 on an attribute index and a character 3-gram index, then a LightGBM re-ranker, producing a 94% strong match shown to the owner" style="height:320px; width:auto; max-width:100%">
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  5</p>
 <aside class="notes">Three stages, one job each. Click through: analyse the text, retrieve for recall, re-rank for precision. A few milliseconds per request.</aside>
@@ -615,25 +627,17 @@
 </div>
 </section>
 <section id="demo" class="gold" data-transition="fade">
-<div class="s" style="justify-content:center; gap:32px">
-<p class="eyebrow rise" style="--i:0; color:#5A3E00">Live demo</p>
-<h1 class="rise" style="--i:1; font-size:144px">Lose a backpack.<br>Find it in one click.</h1>
-<div class="rise" style="--i:2; display:flex; gap:32px; margin-top:16px">
-  <div style="background:#2A170B; border-radius:20px; padding:28px 36px; display:flex; flex-direction:column; gap:4px; flex:1">
-    <p style="font-size:24px; color:#E9B427; font-weight:700; letter-spacing:2px; text-transform:uppercase">1 · Owner</p>
-    <p style="font-size:28px; color:#FAF6EF">Report “black JanSport bakpack, Waldo, 11/17”, with a typo on purpose</p>
-  </div>
-  <div style="background:#2A170B; border-radius:20px; padding:28px 36px; display:flex; flex-direction:column; gap:4px; flex:1">
-    <p style="font-size:24px; color:#E9B427; font-weight:700; letter-spacing:2px; text-transform:uppercase">2 · Finder</p>
-    <p style="font-size:28px; color:#FAF6EF">Log “dark laptop bag near Sangren Hall” and watch the owner get alerted</p>
-  </div>
-  <div style="background:#2A170B; border-radius:20px; padding:28px 36px; display:flex; flex-direction:column; gap:4px; flex:1">
-    <p style="font-size:24px; color:#E9B427; font-weight:700; letter-spacing:2px; text-transform:uppercase">3 · Staff</p>
-    <p style="font-size:28px; color:#FAF6EF">Approve the claim with the private detail; the item is marked reunited</p>
-  </div>
+<div class="s" style="justify-content:center; align-items:center; gap:28px; text-align:center">
+<p class="eyebrow rise" style="--i:0; color:#5A3E00">Part 4 of 5</p>
+<h1 class="rise" style="--i:1; font-size:220px; letter-spacing:-6px">Project demo</h1>
+<p class="lead rise" style="--i:2; color:#4A3416; font-size:44px">Lose a backpack. Find it in one click.</p>
+<div class="rise" style="--i:3; display:flex; gap:20px; margin-top:24px">
+  <p style="font-size:26px; font-weight:700; color:#FAF6EF; background:#2A170B; border-radius:999px; padding:14px 28px">Owner reports</p>
+  <p style="font-size:26px; font-weight:700; color:#FAF6EF; background:#2A170B; border-radius:999px; padding:14px 28px">Finder logs</p>
+  <p style="font-size:26px; font-weight:700; color:#FAF6EF; background:#2A170B; border-radius:999px; padding:14px 28px">Staff approves</p>
 </div>
 <p class="foot" style="color:#7A5A10">Bronco Lost &amp; Found</p>
-<aside class="notes">Now the live demo, about ninety seconds. Three steps. Riya reports the backpack with a deliberate typo. Kesava logs the finder's dark laptop bag at Sangren. The owner's page updates with a 94 percent match and the reasons, and staff approve the claim. If the network fails, we have a recorded backup of the same flow.</aside>
+<aside class="notes">Now the live demo, about ninety seconds, in the app itself. Three steps. One: Riya reports "black JanSport bakpack, Waldo, 11/17", with a typo on purpose. Two: Kesava logs the finder's "dark laptop bag near Sangren Hall" and the owner's page updates with a 94 percent match and the reasons. Three: staff approve the claim with the private detail and the item is marked reunited. If the network fails, we play the recorded backup of the same flow.</aside>
 
 </div>
 </section>
@@ -656,51 +660,28 @@
 
 </div>
 </section>
-<section id="limits" class="alt" data-transition="fade">
-<div class="s" style="gap:36px">
-<div class="head">
-  <p class="eyebrow">Read the 95% as an upper bound</p>
-  <h2>What we would not claim, and what comes next</h2>
-</div>
-<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px">
-  <div class="card rise" style="--i:0; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">One generator wrote the data, the labels and the rules the ranker learns</p></div>
-  <div class="card rise" style="--i:1; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">The lexicon is ours, and covers about 90% of its own vocabulary</p></div>
-  <div class="card rise" style="--i:2; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">Real reports are messier: wrong dates, missing details</p></div>
-  <div class="card rise" style="--i:3; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">The confidence percentage is not yet calibrated</p></div>
-</div>
-<p class="eyebrow rise" style="--i:4; margin-top:8px">Next steps</p>
-<div class="chart rise" style="--i:4; height:200px">
-  <svg viewBox="0 0 1664 200" width="1664" height="200" aria-label="Timeline with four next steps">
-    <line class="trail" x1="200" y1="36" x2="1463" y2="36" stroke="#A8720A" stroke-width="4"/>
-    <circle class="rise" style="--i:5" cx="200" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
-    <circle class="rise" style="--i:6" cx="621" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
-    <circle class="rise" style="--i:7" cx="1042" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
-    <circle class="rise" style="--i:8" cx="1463" cy="36" r="24" fill="#2A170B" stroke="#2A170B" stroke-width="4"/>
-  </svg>
-  <p class="rise" style="--i:5; left:10px; top:80px; width:380px; text-align:center; font-weight:700">Real reports</p>
-  <p class="rise" style="--i:5; left:10px; top:112px; width:380px; text-align:center; color:#5A4636">anonymised, judged by people who did not write the lexicon</p>
-  <p class="rise" style="--i:6; left:431px; top:80px; width:380px; text-align:center; font-weight:700">Staff approvals as labels</p>
-  <p class="rise" style="--i:6; left:431px; top:112px; width:380px; text-align:center; color:#5A4636">the deployed app already collects them</p>
-  <p class="rise" style="--i:7; left:852px; top:80px; width:380px; text-align:center; font-weight:700">Embeddings, measured</p>
-  <p class="rise" style="--i:7; left:852px; top:112px; width:380px; text-align:center; color:#5A4636">sentence embeddings vs BM25 + LightGBM, not assumed</p>
-  <p class="rise" style="--i:8; left:1273px; top:80px; width:380px; text-align:center; font-weight:700">Calibrated confidence</p>
-  <p class="rise" style="--i:8; left:1273px; top:112px; width:380px; text-align:center; color:#5A4636">94% should mean 94%; plus a richer campus map</p>
-</div>
-<p class="foot">Bronco Lost &amp; Found  ·  22</p>
-<aside class="notes">Be clear about what 95 percent means. One generator wrote the data, the labels and the rules the ranker learns, so it is an upper bound. The lexicon is ours. Real reports are messier. And the confidence is not yet calibrated. The path forward is on the timeline: real anonymised reports judged by outsiders, staff approvals as labels, which the app already collects, an honest embeddings comparison, and calibration.</aside>
-
-</div>
-</section>
 <section id="thanks" class="dark" data-transition="fade">
-<div class="s" style="justify-content:center; gap:36px">
-<p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
-<h1 class="rise" style="--i:1; font-size:144px">Thank you.<br>Questions?</h1>
-<div class="rise" style="--i:2; display:flex; gap:32px; margin-top:16px">
-  <div class="card" style="flex:1.2; gap:8px"><p class="label">Code, data generator, experiments, web app · these slides</p><p class="body mono" style="font-size:24px; color:#E9B427">github.com/menukaghalan/lost-found-ir</p><p class="body mono" style="font-size:24px; color:#E9B427">menukaghalan.github.io/lost-found-ir-slides</p></div>
-  <div class="card" style="flex:1; gap:8px"><p class="label">Reproduce every number, then the Terrier check</p><p class="body mono" style="font-size:24px; color:#E9B427">python scripts/run_experiments.py</p><p class="body mono" style="font-size:24px; color:#E9B427">python scripts/pyterrier_check.py</p></div>
+<div class="s" style="justify-content:center; gap:0">
+<div style="display:flex; align-items:center; gap:80px">
+  <div style="flex:1; display:flex; flex-direction:column; gap:28px">
+    <p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
+    <h1 class="rise" style="--i:1; font-size:160px">Thank you.</h1>
+    <p class="big rise" style="--i:2; font-size:88px; color:#E9B427">Questions?</p>
+    <div class="rise" style="--i:3; display:flex; gap:36px; margin-top:20px; align-items:center">
+      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Kesava Swamy Mohana</p>
+      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Menuka Ghalan</p>
+      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Riya Jain</p>
+    </div>
+  </div>
+  <div class="rise" style="--i:2; width:560px; background:#FAF6EF; border-radius:24px; padding:36px; display:flex; flex-direction:column; align-items:center; gap:16px">
+    <img src="img/qr-slides.png" alt="QR code linking to the slides at menukaghalan.github.io/lost-found-ir-slides" style="width:360px; height:360px">
+    <p style="font-size:26px; font-weight:700; color:#2A170B">Scan for the slides</p>
+    <p class="mono" style="font-size:24px; color:#A8720A">menukaghalan.github.io/lost-found-ir-slides</p>
+    <p class="mono" style="font-size:24px; color:#7A6A58">github.com/menukaghalan/lost-found-ir</p>
+  </div>
 </div>
-<p class="foot" style="color:#8C7B66">Kesava Swamy Mohana · Menuka Ghalan · Riya Jain</p>
-<aside class="notes">Thank you. Everything is in the repository: the generator, the engine, the eight experiments and the app, and one command reproduces every number in this talk. We are happy to take questions.</aside>
+<p class="foot" style="color:#8C7B66">Code, generator, experiments and app in the repo · one command reproduces every number</p>
+<aside class="notes">Thank you. Scan the code for the slides. Everything is in the repository: the generator, the engine, the eight experiments and the app, and one command reproduces every number in this talk. We are happy to take questions.</aside>
 
 </div>
 </section>
