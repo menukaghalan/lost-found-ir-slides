@@ -276,31 +276,78 @@
 </div>
 </section>
 <section id="evaluate" class="alt" data-transition="fade">
-<div class="s" style="gap:48px">
+<div class="s" style="gap:32px">
 <div class="head">
   <p class="eyebrow">Evaluation</p>
-  <h2>Three headline metrics, eight experiments</h2>
+  <h2>Three questions, three metrics</h2>
 </div>
-<div style="display:flex; gap:48px; flex:1">
-  <div style="flex:1; display:flex; flex-direction:column; gap:32px">
-    <div class="row rise" style="--i:0"><div class="dot"></div><p class="step"><b>Success@k</b> · is the owner's item in the top k?</p></div>
-    <div class="row rise" style="--i:1"><div class="dot"></div><p class="step"><b>MRR</b> · how high is it?</p></div>
-    <div class="row rise" style="--i:2"><div class="dot"></div><p class="step"><b>NDCG@5</b> · are the plausible ones well ordered?</p></div>
-    <p class="small rise" style="--i:3">Also P@5, R@5, F1@5, MAP. Paired randomization tests, 5,000 permutations.</p>
+<div class="cards">
+  <div class="card rise" style="--i:0; gap:16px">
+    <svg viewBox="0 0 300 70" width="300" height="70" aria-label="Five result slots; the third is filled gold">
+      <rect x="0" y="11" width="48" height="48" rx="10" fill="none" stroke="#A89C8E" stroke-width="3"/>
+      <rect x="63" y="11" width="48" height="48" rx="10" fill="none" stroke="#A89C8E" stroke-width="3"/>
+      <rect x="126" y="11" width="48" height="48" rx="10" fill="#E9B427"/>
+      <rect x="189" y="11" width="48" height="48" rx="10" fill="none" stroke="#A89C8E" stroke-width="3"/>
+      <rect x="252" y="11" width="48" height="48" rx="10" fill="none" stroke="#A89C8E" stroke-width="3"/>
+    </svg>
+    <p class="title">Success@k</p>
+    <p class="body">Is the owner's item anywhere in the top k?</p>
   </div>
-  <div style="width:760px; display:grid; grid-template-columns:1fr 1fr; gap:16px">
-    <p class="tok rise" style="--i:1; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E1</b> · 36 configurations</p>
-    <p class="tok rise" style="--i:2; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E2</b> · main effects, significance</p>
-    <p class="tok rise" style="--i:3; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E3</b> · BM25 k1 × b sweep</p>
-    <p class="tok rise" style="--i:4; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E4</b> · query expansion</p>
-    <p class="tok rise" style="--i:5; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E5</b> · date filter and prior</p>
-    <p class="tok rise" style="--i:6; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E6</b> · rankers, ablation, hand rule</p>
-    <p class="tok rise" style="--i:7; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E7</b> · held-out collection</p>
-    <p class="tok rise" style="--i:8; font-family:'DM Sans', Arial, sans-serif; font-size:24px; padding:14px 20px"><b>E8</b> · Terrier cross-check</p>
+  <div class="card rise" style="--i:1; gap:16px">
+    <svg viewBox="0 0 300 70" width="300" height="70" aria-label="Five bars shrinking as one over rank; the first is gold">
+      <rect x="0" y="10" width="48" height="60" rx="6" fill="#E9B427"/>
+      <rect x="63" y="40" width="48" height="30" rx="6" fill="#D9CBB8"/>
+      <rect x="126" y="50" width="48" height="20" rx="6" fill="#D9CBB8"/>
+      <rect x="189" y="55" width="48" height="15" rx="6" fill="#D9CBB8"/>
+      <rect x="252" y="58" width="48" height="12" rx="6" fill="#D9CBB8"/>
+    </svg>
+    <p class="title">MRR</p>
+    <p class="body">How high? First place scores 1, fifth place one fifth.</p>
   </div>
+  <div class="card rise" style="--i:2; gap:16px">
+    <svg viewBox="0 0 300 70" width="300" height="70" aria-label="Five slots shaded from dark to light, the relevant items ordered best first">
+      <rect x="0" y="11" width="48" height="48" rx="10" fill="#2A170B"/>
+      <rect x="63" y="11" width="48" height="48" rx="10" fill="#5A4636"/>
+      <rect x="126" y="11" width="48" height="48" rx="10" fill="#A89C8E"/>
+      <rect x="189" y="11" width="48" height="48" rx="10" fill="#D9CBB8"/>
+      <rect x="252" y="11" width="48" height="48" rx="10" fill="#EFE8DC"/>
+    </svg>
+    <p class="title">NDCG@5</p>
+    <p class="body">Are the plausible ones, not just the exact one, in the right order?</p>
+  </div>
+</div>
+<p class="eyebrow rise" style="--i:3">Eight experiments · paired randomization tests, 5,000 permutations</p>
+<div class="chart rise" style="--i:3; height:150px">
+  <svg viewBox="0 0 1664 150" width="1664" height="150" aria-label="Track with eight numbered stops, E1 to E8">
+    <line class="trail" x1="80" y1="36" x2="1522" y2="36" stroke="#2A170B" stroke-width="4"/>
+    <circle class="rise" style="--i:4" cx="80" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:5" cx="286" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:6" cx="492" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:7" cx="698" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:8" cx="904" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:9" cx="1110" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:10" cx="1316" cy="36" r="26" fill="#2A170B"/>
+    <circle class="rise" style="--i:11" cx="1522" cy="36" r="26" fill="#E9B427"/>
+  </svg>
+  <p style="left:40px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E1</p>
+  <p style="left:246px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E2</p>
+  <p style="left:452px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E3</p>
+  <p style="left:658px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E4</p>
+  <p style="left:864px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E5</p>
+  <p style="left:1070px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E6</p>
+  <p style="left:1276px; top:22px; width:80px; text-align:center; color:#FAF6EF; font-weight:700">E7</p>
+  <p style="left:1482px; top:22px; width:80px; text-align:center; color:#2A170B; font-weight:700">E8</p>
+  <p style="left:-15px; top:80px; width:190px; text-align:center; color:#5A4636">36 configurations</p>
+  <p style="left:191px; top:80px; width:190px; text-align:center; color:#5A4636">main effects, significance</p>
+  <p style="left:397px; top:80px; width:190px; text-align:center; color:#5A4636">BM25 k1 × b sweep</p>
+  <p style="left:603px; top:80px; width:190px; text-align:center; color:#5A4636">query expansion</p>
+  <p style="left:809px; top:80px; width:190px; text-align:center; color:#5A4636">date filter + prior</p>
+  <p style="left:1015px; top:80px; width:190px; text-align:center; color:#5A4636">rankers, ablation, hand rule</p>
+  <p style="left:1221px; top:80px; width:190px; text-align:center; color:#5A4636">held-out collection</p>
+  <p style="left:1427px; top:80px; width:190px; text-align:center; color:#5A4636">Terrier cross-check</p>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  11</p>
-<aside class="notes">Success at k for owners, MRR for ranking the exact item, NDCG for staff triage. The precision ceiling is 0.655, since most queries have under five relevant items. Eight experiments, numbered as in the code.</aside>
+<aside class="notes">Three questions, three metrics. Success at k for owners: is my item in the list at all? MRR for the exact item: how high? NDCG for staff: are the plausible ones ordered well? We also report P, R, F1 and MAP; the precision ceiling is 0.655 because most queries have under five relevant items. Eight experiments, numbered as in the code, and every claim of a difference is backed by a paired randomization test.</aside>
 
 </div>
 </section>
@@ -313,54 +360,63 @@
 <div style="display:flex; gap:48px; align-items:center">
   <div class="chart" style="width:1100px; height:520px">
     <svg viewBox="0 0 1100 520" width="1100" height="520" aria-label="Line chart: Success@5 rises 42.75, 63, 78.25, 95.25 percent and Success@1 rises 19.25, 35, 46.5, 84 percent across baseline, attribute-aware BM25, date filter and prior, and the LightGBM ranker; a dashed line marks the 95.25 percent candidate-pool ceiling">
-      <style>
-        .d5 { stroke-dasharray: 1000; animation: draw 1.4s cubic-bezier(.3,.6,.3,1) both; animation-delay: .3s; }
-        .d1 { stroke-dasharray: 1000; animation: draw 1.4s cubic-bezier(.3,.6,.3,1) both; animation-delay: .7s; }
-        .p5 { animation: pop .35s ease-out both; }
-        .p1 { animation: pop .35s ease-out both; }
-        @keyframes draw { from { stroke-dashoffset: 1000; } }
-        @keyframes pop { from { opacity: 0; } }
-      </style>
       <g stroke="#E9E2D7" stroke-width="1.5">
         <line x1="80" y1="460" x2="1080" y2="460"/><line x1="80" y1="376" x2="1080" y2="376"/><line x1="80" y1="292" x2="1080" y2="292"/>
         <line x1="80" y1="208" x2="1080" y2="208"/><line x1="80" y1="124" x2="1080" y2="124"/><line x1="80" y1="40" x2="1080" y2="40"/>
       </g>
       <line x1="80" y1="60" x2="1080" y2="60" stroke="#A89C8E" stroke-width="2" stroke-dasharray="10 8"/>
-      <path class="d5" d="M120 280.5 L420 195.4 L720 131.4 L1020 60" fill="none" stroke="#257DE0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="d1" d="M120 379.2 L420 313 L720 264.7 L1020 107.2" fill="none" stroke="#F47230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle class="p5" cx="120" cy="280.5" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4" style="animation-delay:.4s"/>
-      <circle class="p5" cx="420" cy="195.4" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4" style="animation-delay:.8s"/>
-      <circle class="p5" cx="720" cy="131.4" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4" style="animation-delay:1.2s"/>
-      <circle class="p5" cx="1020" cy="60" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4" style="animation-delay:1.6s"/>
-      <rect class="p1" x="108" y="367.2" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4" style="animation-delay:.8s"/>
-      <rect class="p1" x="408" y="301" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4" style="animation-delay:1.2s"/>
-      <rect class="p1" x="708" y="252.7" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4" style="animation-delay:1.6s"/>
-      <rect class="p1" x="1008" y="95.2" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4" style="animation-delay:2s"/>
+      <circle class="rise" style="--i:2" cx="120" cy="280.5" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4"/>
+      <rect class="rise" style="--i:3" x="108" y="367.2" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4"/>
     </svg>
-    <p class="rise" style="--i:4; left:65px; top:236px; width:110px; text-align:center; font-weight:700">42.75%</p>
-    <p class="rise" style="--i:7; left:365px; top:151px; width:110px; text-align:center; font-weight:700">63%</p>
-    <p class="rise" style="--i:10; left:665px; top:87px; width:110px; text-align:center; font-weight:700">78.25%</p>
-    <p class="rise" style="--i:13; left:965px; top:16px; width:110px; text-align:center; font-weight:700">95.25%</p>
-    <p class="rise" style="--i:7; left:65px; top:397px; width:110px; text-align:center; font-weight:700">19.25%</p>
-    <p class="rise" style="--i:10; left:365px; top:331px; width:110px; text-align:center; font-weight:700">35%</p>
-    <p class="rise" style="--i:13; left:665px; top:283px; width:110px; text-align:center; font-weight:700">46.5%</p>
-    <p class="rise" style="--i:16; left:965px; top:125px; width:110px; text-align:center; font-weight:700">84%</p>
-    <p class="rise" style="--i:4; left:200px; top:180px; width:180px; color:#1B64BE; font-weight:700">Success@5</p>
-    <p class="rise" style="--i:7; left:125px; top:432px; width:180px; color:#C4521A; font-weight:700">Success@1</p>
+    <p class="rise" style="--i:2; left:65px; top:236px; width:110px; text-align:center; font-weight:700">42.75%</p>
+    <p class="rise" style="--i:3; left:65px; top:397px; width:110px; text-align:center; font-weight:700">19.25%</p>
+    <p class="rise" style="--i:2; left:150px; top:262px; width:180px; color:#1B64BE; font-weight:700">Success@5</p>
+    <p class="rise" style="--i:3; left:150px; top:360px; width:180px; color:#C4521A; font-weight:700">Success@1</p>
     <p style="left:560px; top:28px; width:380px; color:#7A6A58">ceiling: pool recall 95.25%</p>
     <p style="left:0; top:470px; width:240px; text-align:center; color:#7A6A58">Baseline</p>
     <p style="left:300px; top:470px; width:240px; text-align:center; color:#7A6A58">Attribute + BM25</p>
     <p style="left:600px; top:470px; width:240px; text-align:center; color:#7A6A58">+ Date filter + prior</p>
     <p style="left:900px; top:470px; width:240px; text-align:center; color:#7A6A58">LightGBM ranker</p>
+    <div class="layer fragment" data-fragment-index="1">
+      <svg viewBox="0 0 1100 520" width="1100" height="520">
+        <path class="seg" d="M120 280.5 L420 195.4" fill="none" stroke="#257DE0" stroke-width="7" stroke-linecap="round"/>
+        <path class="seg late" d="M120 379.2 L420 313" fill="none" stroke="#F47230" stroke-width="7" stroke-linecap="round"/>
+        <circle class="pt" cx="420" cy="195.4" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4"/>
+        <rect class="pt late" x="408" y="301" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4"/>
+      </svg>
+      <p style="left:365px; top:151px; width:110px; text-align:center; font-weight:700">63%</p>
+      <p style="left:365px; top:331px; width:110px; text-align:center; font-weight:700">35%</p>
+    </div>
+    <div class="layer fragment" data-fragment-index="2">
+      <svg viewBox="0 0 1100 520" width="1100" height="520">
+        <path class="seg" d="M420 195.4 L720 131.4" fill="none" stroke="#257DE0" stroke-width="7" stroke-linecap="round"/>
+        <path class="seg late" d="M420 313 L720 264.7" fill="none" stroke="#F47230" stroke-width="7" stroke-linecap="round"/>
+        <circle class="pt" cx="720" cy="131.4" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4"/>
+        <rect class="pt late" x="708" y="252.7" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4"/>
+      </svg>
+      <p style="left:665px; top:87px; width:110px; text-align:center; font-weight:700">78.25%</p>
+      <p style="left:665px; top:283px; width:110px; text-align:center; font-weight:700">46.5%</p>
+    </div>
+    <div class="layer fragment" data-fragment-index="3">
+      <svg viewBox="0 0 1100 520" width="1100" height="520">
+        <path class="seg" d="M720 131.4 L1020 60" fill="none" stroke="#257DE0" stroke-width="7" stroke-linecap="round"/>
+        <path class="seg late" d="M720 264.7 L1020 107.2" fill="none" stroke="#F47230" stroke-width="7" stroke-linecap="round"/>
+        <circle class="pt" cx="1020" cy="60" r="12" fill="#257DE0" stroke="#FAF6EF" stroke-width="4"/>
+        <rect class="pt late" x="1008" y="95.2" width="24" height="24" fill="#F47230" stroke="#FAF6EF" stroke-width="4"/>
+      </svg>
+      <p style="left:965px; top:16px; width:110px; text-align:center; font-weight:700">95.25%</p>
+      <p style="left:965px; top:125px; width:110px; text-align:center; font-weight:700">84%</p>
+    </div>
   </div>
-  <div style="flex:1; display:flex; flex-direction:column; gap:28px">
-    <div class="kpi rise" style="--i:8"><p class="big" style="font-size:88px">+20 pts</p><p class="label">attribute-aware + BM25</p></div>
-    <div class="kpi rise" style="--i:11"><p class="big" style="font-size:88px">+15 pts</p><p class="label">date filter + prior</p></div>
-    <div class="kpi rise" style="--i:14"><p class="big" style="font-size:88px">+17 pts</p><p class="label">learned ranker · ends at the ceiling</p></div>
+  <div style="flex:1; display:flex; flex-direction:column; gap:24px">
+    <div class="kpi fragment" data-fragment-index="1"><p class="big" style="font-size:80px">+20 pts</p><p class="label">attribute tokens + BM25</p></div>
+    <div class="kpi fragment" data-fragment-index="2"><p class="big" style="font-size:80px">+15 pts</p><p class="label">date filter + recency prior</p></div>
+    <div class="kpi fragment" data-fragment-index="3"><p class="big" style="font-size:80px">+17 pts</p><p class="label">learned ranker · ends exactly at the ceiling</p></div>
+    <div class="card hi fragment" data-fragment-index="4" style="gap:6px; padding:28px 32px"><p class="title" style="font-size:30px">Success@1 nearly doubles</p><p class="body" style="font-size:26px">46.5% → 84%. The ranker's real job is ordering.</p></div>
   </div>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  12</p>
-<aside class="notes">The headline. The baseline finds the item in the top five for under half of reports. Attribute tokens and BM25: 63. Date filter and prior: 78. The ranker: 95.25, exactly the pool's ceiling. And look at the orange line: Success at 1 nearly doubles at the ranking stage, from 46 to 84 percent. Held out: 93.5.</aside>
+<aside class="notes">The headline, one click per stage. We start under half: the baseline finds the item in the top five for 43 percent of reports. Click: attribute tokens and BM25 take it to 63. Click: the date filter and prior, 78. Click: the ranker, 95.25, exactly the pool's ceiling. One more click: look at the orange line. Success at 1 nearly doubles at the ranking stage, from 46 to 84 percent. Held out, 93.5.</aside>
 
 </div>
 </section>
@@ -427,25 +483,40 @@
 </div>
 </section>
 <section id="qe-dates" data-transition="fade">
-<div class="s" style="gap:48px">
+<div class="s" style="gap:40px">
 <div class="head">
-  <p class="eyebrow">E4 + E5</p>
-  <h2>More words hurt. The date helped.</h2>
+  <p class="eyebrow">E4 + E5 · NDCG@5</p>
+  <h2>More words hurt. The calendar helped.</h2>
 </div>
-<div style="display:flex; gap:40px; flex:1">
-  <div class="card rise" style="--i:0; flex:1; gap:16px; padding:48px">
-    <p class="label">E4 · RM3 query expansion, three settings</p>
-    <p class="big" style="font-size:120px; color:#C4521A">−0.06</p>
-    <p class="body" style="font-size:28px">NDCG@5 below plain BM25 in all three settings (−0.035 to −0.060). Feedback documents were <i>other people's</i> similar items.</p>
+<div class="bars" style="margin-top:16px">
+  <div class="barrow rise" style="--i:0">
+    <p class="lbl"><b>BM25</b> + attribute tokens</p>
+    <div class="track"><div class="bar" style="width:66%"></div></div>
+    <p class="val">0.398</p>
   </div>
-  <div class="card hi rise" style="--i:1; flex:1; gap:16px; padding:48px">
-    <p class="label">E5 · impossible-date filter + recency prior</p>
-    <p class="big" style="font-size:120px">+0.14</p>
-    <p class="body" style="font-size:28px">NDCG@5 from 0.398 to 0.538. Success@5 from 63% to 78%.</p>
+  <div class="barrow fragment" data-fragment-index="1">
+    <p class="lbl">+ <b>RM3 query expansion</b>, best of three settings</p>
+    <div class="track"><div class="bar" style="width:60%; background:#F47230"></div></div>
+    <p class="val" style="color:#C4521A">0.363</p>
+  </div>
+  <div class="barrow fragment" data-fragment-index="2">
+    <p class="lbl">+ <b>impossible-date filter</b> + recency prior</p>
+    <div class="track"><div class="bar" style="width:90%; background:#E9B427"></div></div>
+    <p class="val">0.538</p>
+  </div>
+</div>
+<div style="display:flex; gap:32px; margin-top:16px">
+  <div class="card fragment" data-fragment-index="1" style="flex:1; gap:6px; padding:28px 36px">
+    <p class="title" style="color:#C4521A">Worse in all three settings</p>
+    <p class="body">Feedback terms came from <i>other people's</i> look-alike items and pulled the query toward them.</p>
+  </div>
+  <div class="card hi fragment" data-fragment-index="2" style="flex:1; gap:6px; padding:28px 36px">
+    <p class="title">+0.14, and Success@5 from 63% to 78%</p>
+    <p class="body">Found before it was lost? Impossible, dropped. Found soon after? Boosted.</p>
   </div>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  15</p>
-<aside class="notes">We tried the classic move, pseudo-relevance feedback with RM3, in three settings, and it made things worse every time: in a collection full of look-alikes, feedback terms pull the query towards other people's items. Simply using the date did far more.</aside>
+<aside class="notes">Two experiments, one lesson. Start from the attribute-aware BM25 at 0.398. Click: we tried the classic move, pseudo-relevance feedback with RM3, in three settings, and every one of them made things worse, because in a collection full of look-alikes the feedback terms belong to other people's items. Click: simply using the date, dropping impossible candidates and boosting recent ones, added 0.14. More signal beat more words.</aside>
 
 </div>
 </section>
@@ -566,53 +637,57 @@
 
 </div>
 </section>
-<section id="findings" data-transition="fade">
-<div class="s" style="gap:40px">
+<section id="findings" class="dark" data-transition="fade">
+<div class="s" style="gap:32px">
 <div class="head">
   <p class="eyebrow">Takeaways</p>
   <h2>Six things we learned</h2>
 </div>
-<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; flex:1">
-  <div class="card fragment" data-fragment-index="1" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">1</p><p class="title" style="font-size:32px">Tokenizer first</p><p class="body" style="font-size:26px">0.353 vs. 0.255 NDCG@5</p></div>
-  <div class="card fragment" data-fragment-index="1" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">2</p><p class="title" style="font-size:32px">Dates are the strongest signal</p><p class="body" style="font-size:26px">36% of the ranker's gain</p></div>
-  <div class="card fragment" data-fragment-index="1" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">3</p><p class="title" style="font-size:32px">Fancier is not better</p><p class="body" style="font-size:26px">RM3 and boosting both hurt</p></div>
-  <div class="card fragment" data-fragment-index="2" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">4</p><p class="title" style="font-size:32px">The metric picks the model</p><p class="body" style="font-size:26px">NDCG says LambdaMART; MRR says binary</p></div>
-  <div class="card fragment" data-fragment-index="2" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">5</p><p class="title" style="font-size:32px">A simple rule is strong</p><p class="body" style="font-size:26px">94.25% with no training</p></div>
-  <div class="card hi fragment" data-fragment-index="2" style="gap:10px; padding:36px"><p class="eyebrow" style="font-size:22px">6</p><p class="title" style="font-size:32px">Recall caps everything</p><p class="body" style="font-size:26px">95.25% in, 95.25% out</p></div>
+<div style="display:flex; flex-direction:column; gap:18px; flex:1; justify-content:center">
+  <div class="row fragment" data-fragment-index="1" style="gap:32px"><p class="big" style="font-size:64px; width:80px">1</p><p class="step" style="flex:1; font-size:36px">The tokenizer matters most</p><p class="tok attr">0.353 vs 0.255 NDCG@5</p></div>
+  <div class="row fragment" data-fragment-index="2" style="gap:32px"><p class="big" style="font-size:64px; width:80px">2</p><p class="step" style="flex:1; font-size:36px">Dates are the strongest single signal</p><p class="tok attr">36% of the ranker's gain</p></div>
+  <div class="row fragment" data-fragment-index="3" style="gap:32px"><p class="big" style="font-size:64px; width:80px">3</p><p class="step" style="flex:1; font-size:36px">Fancier is not better</p><p class="tok attr">RM3 and attribute boosting both hurt</p></div>
+  <div class="row fragment" data-fragment-index="4" style="gap:32px"><p class="big" style="font-size:64px; width:80px">4</p><p class="step" style="flex:1; font-size:36px">The metric picks the model</p><p class="tok attr">NDCG says LambdaMART, MRR says binary</p></div>
+  <div class="row fragment" data-fragment-index="5" style="gap:32px"><p class="big" style="font-size:64px; width:80px">5</p><p class="step" style="flex:1; font-size:36px">A hand rule gets most of the way</p><p class="tok attr">94.25% with no training</p></div>
+  <div class="row fragment" data-fragment-index="6" style="gap:32px"><p class="big" style="font-size:64px; width:80px">6</p><p class="step" style="flex:1; font-size:36px">Recall caps everything</p><p class="tok attr">95.25% in, 95.25% out</p></div>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  21</p>
-<aside class="notes">Six takeaways, two clicks. Tokenizer first. Dates are the strongest signal. Fancier was worse. The metric picks the model. A simple rule is strong. And recall caps everything.</aside>
+<aside class="notes">Six takeaways, one click each. The tokenizer matters most. Dates are the strongest single signal. Fancier was worse. The metric picks the model. A hand rule gets most of the way. And recall caps everything: the ranker ends exactly where the candidate pool ends.</aside>
 
 </div>
 </section>
 <section id="limits" class="alt" data-transition="fade">
-<div class="s" style="gap:48px">
+<div class="s" style="gap:36px">
 <div class="head">
   <p class="eyebrow">Read the 95% as an upper bound</p>
-  <h2>Limitations and next steps</h2>
+  <h2>What we would not claim, and what comes next</h2>
 </div>
-<div style="display:flex; gap:40px; flex:1">
-  <div class="card rise" style="--i:0; flex:1; gap:20px; padding:40px 48px">
-    <p class="title">Limitations</p>
-    <ul style="font-size:28px">
-      <li>One generator wrote the data, the labels and the rules the ranker learns</li>
-      <li>The lexicon is ours, and covers about 90% of its vocabulary</li>
-      <li>Real reports are messier: wrong dates, missing details</li>
-      <li>Confidence is not yet calibrated</li>
-    </ul>
-  </div>
-  <div class="card hi rise" style="--i:1; flex:1; gap:20px; padding:40px 48px">
-    <p class="title">Next steps</p>
-    <ul style="font-size:28px; color:#D9CBB8">
-      <li>Real, anonymised reports judged by people who did not write the lexicon</li>
-      <li>Staff-approved claims as training labels</li>
-      <li>Sentence embeddings vs. BM25 + LightGBM, measured not assumed</li>
-      <li>Calibrate confidence; richer campus map</li>
-    </ul>
-  </div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px">
+  <div class="card rise" style="--i:0; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">One generator wrote the data, the labels and the rules the ranker learns</p></div>
+  <div class="card rise" style="--i:1; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">The lexicon is ours, and covers about 90% of its own vocabulary</p></div>
+  <div class="card rise" style="--i:2; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">Real reports are messier: wrong dates, missing details</p></div>
+  <div class="card rise" style="--i:3; gap:14px; padding:32px"><div class="dot" style="background:#F47230"></div><p class="body" style="font-size:26px">The confidence percentage is not yet calibrated</p></div>
+</div>
+<p class="eyebrow rise" style="--i:4; margin-top:8px">Next steps</p>
+<div class="chart rise" style="--i:4; height:200px">
+  <svg viewBox="0 0 1664 200" width="1664" height="200" aria-label="Timeline with four next steps">
+    <line class="trail" x1="200" y1="36" x2="1463" y2="36" stroke="#A8720A" stroke-width="4"/>
+    <circle class="rise" style="--i:5" cx="200" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
+    <circle class="rise" style="--i:6" cx="621" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
+    <circle class="rise" style="--i:7" cx="1042" cy="36" r="24" fill="#E9B427" stroke="#2A170B" stroke-width="4"/>
+    <circle class="rise" style="--i:8" cx="1463" cy="36" r="24" fill="#2A170B" stroke="#2A170B" stroke-width="4"/>
+  </svg>
+  <p class="rise" style="--i:5; left:10px; top:80px; width:380px; text-align:center; font-weight:700">Real reports</p>
+  <p class="rise" style="--i:5; left:10px; top:112px; width:380px; text-align:center; color:#5A4636">anonymised, judged by people who did not write the lexicon</p>
+  <p class="rise" style="--i:6; left:431px; top:80px; width:380px; text-align:center; font-weight:700">Staff approvals as labels</p>
+  <p class="rise" style="--i:6; left:431px; top:112px; width:380px; text-align:center; color:#5A4636">the deployed app already collects them</p>
+  <p class="rise" style="--i:7; left:852px; top:80px; width:380px; text-align:center; font-weight:700">Embeddings, measured</p>
+  <p class="rise" style="--i:7; left:852px; top:112px; width:380px; text-align:center; color:#5A4636">sentence embeddings vs BM25 + LightGBM, not assumed</p>
+  <p class="rise" style="--i:8; left:1273px; top:80px; width:380px; text-align:center; font-weight:700">Calibrated confidence</p>
+  <p class="rise" style="--i:8; left:1273px; top:112px; width:380px; text-align:center; color:#5A4636">94% should mean 94%; plus a richer campus map</p>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  22</p>
-<aside class="notes">Be clear about what 95 percent means: one generator wrote the data, the labels and the rules the ranker learns, so it is an upper bound. The next step is real reports, and the deployed app already collects the labels we need.</aside>
+<aside class="notes">Be clear about what 95 percent means. One generator wrote the data, the labels and the rules the ranker learns, so it is an upper bound. The lexicon is ours. Real reports are messier. And the confidence is not yet calibrated. The path forward is on the timeline: real anonymised reports judged by outsiders, staff approvals as labels, which the app already collects, an honest embeddings comparison, and calibration.</aside>
 
 </div>
 </section>
@@ -621,7 +696,7 @@
 <p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
 <h1 class="rise" style="--i:1; font-size:144px">Thank you.<br>Questions?</h1>
 <div class="rise" style="--i:2; display:flex; gap:32px; margin-top:16px">
-  <div class="card" style="flex:1.2; gap:8px"><p class="label">Code, data generator, experiments, web app</p><p class="body mono" style="font-size:24px; color:#E9B427">github.com/menukaghalan/lost-found-ir</p></div>
+  <div class="card" style="flex:1.2; gap:8px"><p class="label">Code, data generator, experiments, web app · these slides</p><p class="body mono" style="font-size:24px; color:#E9B427">github.com/menukaghalan/lost-found-ir</p><p class="body mono" style="font-size:24px; color:#E9B427">menukaghalan.github.io/lost-found-ir-slides</p></div>
   <div class="card" style="flex:1; gap:8px"><p class="label">Reproduce every number, then the Terrier check</p><p class="body mono" style="font-size:24px; color:#E9B427">python scripts/run_experiments.py</p><p class="body mono" style="font-size:24px; color:#E9B427">python scripts/pyterrier_check.py</p></div>
 </div>
 <p class="foot" style="color:#8C7B66">Kesava Swamy Mohana · Menuka Ghalan · Riya Jain</p>

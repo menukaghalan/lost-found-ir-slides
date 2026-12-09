@@ -119,6 +119,28 @@ td.r, th.r { text-align: right; }
 .chart { position: relative; }
 .chart p { position: absolute; font-size: 24px; line-height: 1.2; color: #2A170B; }
 
+/* chart layers that reveal on click, and strokes that draw themselves */
+.chart .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.chart .seg { stroke-dasharray: 1000; }
+.fragment.visible .seg { animation: draw 1s cubic-bezier(.3,.6,.3,1) both; }
+.fragment.visible .seg.late { animation-delay: .35s; }
+.fragment.visible .pt { animation: pop .3s ease-out both; animation-delay: .9s; }
+.fragment.visible .pt.late { animation-delay: 1.25s; }
+@keyframes draw { from { stroke-dashoffset: 1000; } }
+@keyframes pop { from { opacity: 0; } }
+.chart .trail { stroke-dasharray: 2000; animation: trail 1.6s ease-out both; animation-delay: .3s; }
+@keyframes trail { from { stroke-dashoffset: 2000; } }
+
+/* horizontal bars that grow */
+.bars { display: flex; flex-direction: column; gap: 28px; }
+.barrow { display: flex; align-items: center; gap: 28px; }
+.barrow .lbl { width: 560px; font-size: 30px; color: #2A170B; line-height: 1.2; }
+.barrow .track { flex: 1; height: 64px; background: #EFE8DC; border-radius: 12px; overflow: hidden; }
+.barrow .bar { height: 100%; border-radius: 12px; background: #257DE0; }
+.rise .bar, .fragment.visible .bar { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: .2s; }
+.barrow .val { width: 160px; font-family: 'DM Serif Display', Georgia, serif; font-size: 44px; color: #2A170B; line-height: 1; }
+@keyframes grow { from { width: 0; } }
+
 /* ---- reveal.js adaptation ---- */
 .reveal .slides { text-align: left; }
 .reveal .slides section { width: 1920px; height: 1080px; padding: 0; top: 0; left: 0; }
