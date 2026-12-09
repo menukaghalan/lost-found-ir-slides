@@ -580,6 +580,26 @@
 
 </div>
 </section>
+<section id="limits" class="alt" data-transition="fade">
+<div class="s" style="gap:40px">
+<div class="head">
+  <p class="eyebrow">Limitations and next steps</p>
+  <h2>Read the 95% as an upper bound</h2>
+</div>
+<div class="cards" style="flex:1">
+  <div class="card rise" style="--i:0; gap:16px; padding:40px"><div class="dot" style="background:#F47230"></div><p class="title" style="font-size:32px">Synthetic data</p><p class="body" style="font-size:27px">One generator wrote the reports, the items and the labels, so the ranker learns its rules</p></div>
+  <div class="card rise" style="--i:1; gap:16px; padding:40px"><div class="dot" style="background:#F47230"></div><p class="title" style="font-size:32px">Our own lexicon</p><p class="body" style="font-size:27px">It covers the generator's vocabulary, not real students' typos and slang</p></div>
+  <div class="card rise" style="--i:2; gap:16px; padding:40px"><div class="dot" style="background:#F47230"></div><p class="title" style="font-size:32px">Uncalibrated confidence</p><p class="body" style="font-size:27px">94% does not yet mean 94 in 100</p></div>
+</div>
+<div class="card hi rise" style="--i:3; gap:8px; padding:32px 40px">
+  <p class="title" style="font-size:30px">Next</p>
+  <p class="body" style="font-size:28px">Real, anonymised reports judged by people who did not build the lexicon, and staff approvals in the app as training labels</p>
+</div>
+<p class="foot">Bronco Lost &amp; Found  ·  19</p>
+<aside class="notes">Be clear about what 95 percent means. One generator wrote the data, the labels and the rules the ranker learns, so it is an upper bound. The lexicon is ours, and the confidence is not calibrated yet. The next step is real anonymised reports judged by people who did not build the lexicon, and the deployed app already collects staff approvals as the labels we need.</aside>
+
+</div>
+</section>
 <section id="thanks" class="dark" data-transition="fade">
 <div class="s" style="justify-content:center; gap:36px">
 <p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
@@ -604,7 +624,7 @@
 <div class="frame rise" style="--i:0; padding:16px; align-items:center; flex:1; justify-content:center">
   <img src="img/architecture.png" alt="Architecture diagram in three bands. Online: owner, finder, staff and API clients talk to a Flask web app whose routes call the lfir matching engine (analysis, engine, campus and ranker modules), an SQLite database, photo uploads and alerts. Offline: a data generator produces 2,000 found and 400 lost items, run_experiments.py runs E1 to E7 with cross-validation and a held-out test, and writes the trained ranker. Ship: GitHub, GitHub Actions CI with 24 tests, a Docker image, and a public Render deployment." style="height:620px; width:auto; max-width:100%">
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  20</p>
+<p class="foot">Bronco Lost &amp; Found  ·  21</p>
 <aside class="notes">Appendix, not presented. The full system: the live Flask app and its routes, the matching engine it calls, the offline data and experiment pipeline that trains the ranker, and how it ships.</aside>
 
 </div>
