@@ -16,36 +16,39 @@
 <div class="reveal">
 <div class="slides">
 <section id="cover" class="dark" data-transition="fade">
-<div class="s" style="justify-content:center; gap:0">
-<div style="position:absolute; right:128px; top:80px; width:150px; height:150px; border-radius:50%; background:#FAF6EF; display:flex; align-items:center; justify-content:center">
-  <img src="img/wmu-seal.png" alt="Western Michigan University seal" style="width:124px; height:124px; object-fit:contain">
+<div class="s" style="justify-content:center; gap:36px">
+<div class="rise" style="--i:0; width:140px; height:140px; border-radius:50%; background:#FAF6EF; display:flex; align-items:center; justify-content:center">
+  <img src="img/wmu-seal.png" alt="Western Michigan University seal" style="width:116px; height:116px; object-fit:contain">
 </div>
-<div style="display:flex; align-items:center; gap:80px">
-  <div style="flex:1; display:flex; flex-direction:column; gap:28px">
-    <p class="eyebrow rise" style="--i:0">CS 6821 · Information Retrieval · Final project</p>
-    <h1 class="rise" style="--i:1; font-size:128px">Bronco<br>Lost &amp; <span style="color:#E9B427">Found</span></h1>
-    <p class="lead rise" style="--i:2; color:#D9CBB8; max-width:900px">Finding the owner's item when the owner and the finder describe it in different words</p>
-    <div class="rise" style="--i:3; display:flex; gap:36px; margin-top:20px; align-items:center">
-      <p style="font-size:28px; color:#E9B427; font-weight:700">Kesava Swamy Mohana</p>
-      <p style="font-size:28px; color:#E9B427; font-weight:700">Menuka Ghalan</p>
-      <p style="font-size:28px; color:#E9B427; font-weight:700">Riya Jain</p>
-    </div>
-  </div>
-  <div class="match rise" style="--i:2; width:700px">
-    <p class="who">Owner · lost report</p>
-    <p class="q">“Black JanSport backpack, Waldo Library, Nov 17”</p>
-    <svg viewBox="0 0 620 70" width="620" height="70" aria-label="Arrow from the lost report to the found item">
-      <path class="beam" d="M40 0 L40 44 L560 44" fill="none" stroke="#E9B427" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="beam" d="M560 44 L560 66" fill="none" stroke="#E9B427" stroke-width="5" stroke-linecap="round"/>
-      <circle class="rise" style="--i:14" cx="560" cy="66" r="9" fill="#E9B427"/>
-    </svg>
-    <p class="who">Finder · found item</p>
-    <p class="q">“Dark laptop bag, looks like jansport, near Sangren”</p>
-    <p class="badge rise" style="--i:16">94% match · 0 words in common</p>
-  </div>
+<p class="eyebrow rise" style="--i:1; margin-top:12px">CS 6821 · Information Retrieval · Final project</p>
+<h1 class="rise" style="--i:2; font-size:168px">Bronco Lost &amp; <span style="color:#E9B427">Found</span></h1>
+<p class="lead rise" style="--i:3; color:#D9CBB8; max-width:1200px; font-size:44px">Finding the owner's item when the owner and the finder describe it in different words</p>
+<div class="rise" style="--i:4; width:120px; height:4px; background:#E9B427; border-radius:2px; margin-top:12px"></div>
+<div class="rise" style="--i:5; display:flex; gap:48px; align-items:center">
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Kesava Swamy Mohana</p>
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Menuka Ghalan</p>
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Riya Jain</p>
 </div>
 <p class="foot" style="color:#8C7B66">Western Michigan University · December 2026</p>
-<aside class="notes">Good afternoon. We are Kesava, Menuka and Riya, and this is Bronco Lost and Found: an information retrieval system for a campus lost-and-found desk. The card on the right is the whole project in one glance: an owner and a finder describe the same bag with no words in common, and the system still matches them at 94 percent. In the next ten minutes we will show the problem, the system we built from scratch, the eight experiments we ran, and a live demo.</aside>
+<aside class="notes">Good afternoon. We are Kesava, Menuka and Riya, and this is Bronco Lost and Found: an information retrieval system for a campus lost-and-found desk. In the next ten minutes we will show the problem, the system we built from scratch, the eight experiments we ran, and a demo.</aside>
+
+</div>
+</section>
+<section id="agenda" class="alt" data-transition="fade">
+<div class="s" style="gap:40px">
+<div class="head">
+  <p class="eyebrow">Agenda</p>
+  <h2>What we will cover</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:22px; flex:1; justify-content:center">
+  <div class="row rise" style="--i:0; gap:36px; align-items:flex-start"><p class="big" style="font-size:72px; width:100px; color:#A8720A">1</p><div><p class="step" style="font-size:40px; font-weight:700">The problem</p><p class="small" style="font-size:26px">Owners and finders describe the same item in different words</p></div></div>
+  <div class="row rise" style="--i:1; gap:36px; align-items:flex-start"><p class="big" style="font-size:72px; width:100px; color:#A8720A">2</p><div><p class="step" style="font-size:40px; font-weight:700">The system</p><p class="small" style="font-size:26px">Data, attribute-aware tokenizer, BM25 retrieval, learned re-ranker</p></div></div>
+  <div class="row rise" style="--i:2; gap:36px; align-items:flex-start"><p class="big" style="font-size:72px; width:100px; color:#A8720A">3</p><div><p class="step" style="font-size:40px; font-weight:700">The experiments</p><p class="small" style="font-size:26px">Eight experiments, three headline metrics, two sanity checks</p></div></div>
+  <div class="row rise" style="--i:3; gap:36px; align-items:flex-start"><p class="big" style="font-size:72px; width:100px; color:#A8720A">4</p><div><p class="step" style="font-size:40px; font-weight:700">Project demo</p><p class="small" style="font-size:26px">Lose a backpack, find it in one click</p></div></div>
+  <div class="row rise" style="--i:4; gap:36px; align-items:flex-start"><p class="big" style="font-size:72px; width:100px; color:#A8720A">5</p><div><p class="step" style="font-size:40px; font-weight:700">Takeaways</p><p class="small" style="font-size:26px">Six things we learned</p></div></div>
+</div>
+<p class="foot">Bronco Lost &amp; Found  ·  2</p>
+<aside class="notes">Five parts: the problem, the system we built, the experiments that test it, a demo, and what we learned.</aside>
 
 </div>
 </section>
@@ -78,7 +81,7 @@
   <p class="tok attr hit" style="font-size:28px">black ≈ dark</p>
   <p class="tok attr hit" style="font-size:28px">Waldo next to Sangren</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  2</p>
+<p class="foot">Bronco Lost &amp; Found  ·  3</p>
 <aside class="notes">Owner: black JanSport backpack, Waldo Library. Finder: dark laptop bag, Sangren Hall. Same bag. Click: zero words in common, so a keyword engine scores it zero. Click: but the structure agrees. Both are bags, black and dark are the same colour family, and Waldo is next to Sangren. That is the whole idea.</aside>
 
 </div>
@@ -101,7 +104,7 @@
     <p class="small rise" style="--i:4">Flask · SQLite · our own <b>lfir</b> engine · 24 tests in CI · live on Render</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  3</p>
+<p class="foot">Bronco Lost &amp; Found  ·  4</p>
 <aside class="notes">Three users: owner, finder, staff. The matching engine is our own code, and we will show it live at the end.</aside>
 
 </div>
@@ -121,7 +124,7 @@
 <div class="card hi rise" style="--i:4; padding:32px 48px">
   <p class="body" style="font-size:32px">Owners know the brand and exact colour. Finders write “dark bag”, misspell, and name the building next door.</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  4</p>
+<p class="foot">Bronco Lost &amp; Found  ·  5</p>
 <aside class="notes">No real WMU data exists, so we generated a semester and made it hard: 1,600 distractors sharing types and colours, finders who misspell and name the wrong building, and vocabulary our lexicon has never seen. Relevance is graded, and a second seed is held out.</aside>
 
 </div>
@@ -152,7 +155,7 @@
 <div class="frame rise" style="--i:1; padding:16px 24px; align-items:center">
   <img src="img/pipeline.png" alt="Pipeline diagram: a lost report goes through the attribute-aware tokenizer, then BM25 on an attribute index and a character 3-gram index, then a LightGBM re-ranker, producing a 94% strong match shown to the owner" style="height:320px; width:auto; max-width:100%">
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  5</p>
+<p class="foot">Bronco Lost &amp; Found  ·  6</p>
 <aside class="notes">Three stages, one job each. Click through: analyse the text, retrieve for recall, re-rank for precision. A few milliseconds per request.</aside>
 
 </div>
@@ -188,7 +191,7 @@
   <p class="big" style="font-size:80px">50th → 1st</p>
   <p class="lead" style="font-size:32px">Text alone ranks the true match near 50th. The ranker puts it first.</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  6</p>
+<p class="foot">Bronco Lost &amp; Found  ·  7</p>
 <aside class="notes">A real query. Blue means shared. Click: the standard tokenizer shares sangren and the number 10, which is luck: a day on one side, a month on the other. Click: attribute-aware adds canonical tokens, and TYPE_wallet is the only thing that connects wallet and purse. Click: trigrams share fifteen pieces, mostly noise like ck-hash from black and pick. Click: text alone ranks the match near fiftieth; the ranker puts it first.</aside>
 
 </div>
@@ -213,7 +216,7 @@
     <img src="img/heatmap.png" alt="Heatmap of NDCG@5 over BM25 parameters k1 from 0.5 to 2 and b from 0 to 1; values range from 0.366 to 0.399 and the default k1 1.2, b 0.75 is outlined at 0.398" style="height:540px">
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  7</p>
+<p class="foot">Bronco Lost &amp; Found  ·  8</p>
 <aside class="notes">Three ranking functions on our own inverted index. TF counts. TF-IDF adds rarity. BM25 adds saturation and length normalisation. Experiment three swept BM25's two parameters: the whole grid sits between 0.366 and 0.399, and the textbook default is within a thousandth of the best.</aside>
 
 </div>
@@ -241,7 +244,7 @@
     <p class="body" style="font-size:30px; text-align:center">of true matches reach the pool.<br>The ceiling for every later stage.</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  8</p>
+<p class="foot">Bronco Lost &amp; Found  ·  9</p>
 <aside class="notes">Stage two is tuned for recall, because a ranker can only reorder what it is given. Two indexes, union of up to 70 candidates. The true item is in that pool 95.25 percent of the time. Remember the number: it caps everything after it.</aside>
 
 </div>
@@ -259,7 +262,7 @@
   <div class="card rise" style="--i:3; gap:8px; padding:40px"><p class="title">Similar colours</p><p class="body">Black ≈ navy, grey ≈ silver.</p></div>
 </div>
 <p class="lead rise" style="--i:4; font-size:36px">None of this is in the description. That is why it works.</p>
-<p class="foot">Bronco Lost &amp; Found  ·  9</p>
+<p class="foot">Bronco Lost &amp; Found  ·  10</p>
 <aside class="notes">Words cannot separate two black wallets. These four signals can, and none of them lives in the text.</aside>
 
 </div>
@@ -282,7 +285,7 @@
   <tr class="band"><td>LambdaMART</td><td class="r">95.25%</td><td class="r">0.878</td><td class="r">0.839</td></tr>
   <tr class="win"><td>LightGBM binary · chosen for MRR</td><td class="r">95.25%</td><td class="r">0.892</td><td class="r">0.812</td></tr>
 </table>
-<p class="foot">Bronco Lost &amp; Found  ·  10</p>
+<p class="foot">Bronco Lost &amp; Found  ·  11</p>
 <aside class="notes">25 features in four groups. We compared three rankers. LambdaMART wins NDCG because it learns the graded labels; the binary classifier wins MRR because it hunts the one true item. Owners want their item first, so we chose it, and its output is the confidence percentage.</aside>
 
 </div>
@@ -358,7 +361,7 @@
   <p style="left:1221px; top:80px; width:190px; text-align:center; color:#5A4636">held-out collection</p>
   <p style="left:1427px; top:80px; width:190px; text-align:center; color:#5A4636">Terrier cross-check</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  11</p>
+<p class="foot">Bronco Lost &amp; Found  ·  12</p>
 <aside class="notes">Three questions, three metrics. Success at k for owners: is my item in the list at all? MRR for the exact item: how high? NDCG for staff: are the plausible ones ordered well? We also report P, R, F1 and MAP; the precision ceiling is 0.655 because most queries have under five relevant items. Eight experiments, numbered as in the code, and every claim of a difference is backed by a paired randomization test.</aside>
 
 </div>
@@ -427,7 +430,7 @@
     <div class="card hi fragment" data-fragment-index="4" style="gap:6px; padding:28px 32px"><p class="title" style="font-size:30px">Success@1 nearly doubles</p><p class="body" style="font-size:26px">46.5% → 84%. The ranker's real job is ordering.</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  12</p>
+<p class="foot">Bronco Lost &amp; Found  ·  13</p>
 <aside class="notes">The headline, one click per stage. We start under half: the baseline finds the item in the top five for 43 percent of reports. Click: attribute tokens and BM25 take it to 63. Click: the date filter and prior, 78. Click: the ranker, 95.25, exactly the pool's ceiling. One more click: look at the orange line. Success at 1 nearly doubles at the ranking stage, from 46 to 84 percent. Held out, 93.5.</aside>
 
 </div>
@@ -449,7 +452,7 @@
     <div class="row fragment" data-fragment-index="4"><div class="dot" style="background:#257DE0"></div><p class="step"><b>BM25</b> &gt; TF-IDF &gt; TF</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  13</p>
+<p class="foot">Bronco Lost &amp; Found  ·  14</p>
 <aside class="notes">The full grid the course asked for. Each row is a tokenizer and text setting; the markers are the models. Click: the attribute-aware block sits far right, a tenth of NDCG. Click: stopword rows sit right of kept rows, most for TF. Click: stemming rows are indistinguishable from their neighbours. Click: BM25 is rightmost in almost every row.</aside>
 
 </div>
@@ -489,7 +492,7 @@
     <p class="small fragment" data-fragment-index="2">NDCG@5 · each step p &lt; 0.001</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  14</p>
+<p class="foot">Bronco Lost &amp; Found  ·  15</p>
 <aside class="notes">A sceptical question: is the tokenizer understanding vocabulary, or just matching dates? We withheld the DATE token. Click: vocabulary alone adds 0.05. Click: exact dates add another 0.05. Half and half, both significant.</aside>
 
 </div>
@@ -527,7 +530,7 @@
     <p class="body">Found before it was lost? Impossible, dropped. Found soon after? Boosted.</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  15</p>
+<p class="foot">Bronco Lost &amp; Found  ·  16</p>
 <aside class="notes">Two experiments, one lesson. Start from the attribute-aware BM25 at 0.398. Click: we tried the classic move, pseudo-relevance feedback with RM3, in three settings, and every one of them made things worse, because in a collection full of look-alikes the feedback terms belong to other people's items. Click: simply using the date, dropping impossible candidates and boosting recent ones, added 0.14. More signal beat more words.</aside>
 
 </div>
@@ -554,7 +557,7 @@
     <p class="body">p &lt; 0.001 · Success@1 72% → 84%</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  16</p>
+<p class="foot">Bronco Lost &amp; Found  ·  17</p>
 <aside class="notes">Before celebrating the ranker, we tested it against a rule anyone could write. Click: on finding the item at all, it is a tie. Click: on ordering, the ranker wins clearly, lifting the exact item to first place for 84 percent of owners instead of 72. The model is for ordering, not for finding.</aside>
 
 </div>
@@ -579,7 +582,7 @@
   <p class="big" style="font-size:72px">−0.164</p><p class="step">without dates</p>
   <p class="big" style="font-size:72px; margin-left:40px">±0.00</p><p class="step">without <i>any</i> text score</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  17</p>
+<p class="foot">Bronco Lost &amp; Found  ·  18</p>
 <aside class="notes">Two features carry two-thirds of the gain: date decay and the count of conflicts. Remove the date features and NDCG drops by 0.164. Remove every lexical feature and nothing changes. Text still builds the candidate pool; it just adds little ranking information once the model knows the dates and conflicts.</aside>
 
 </div>
@@ -599,7 +602,7 @@
     <div class="kpi rise" style="--i:2"><p class="big">5</p><p class="label">items resolve 95%, then the curve is flat</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  18</p>
+<p class="foot">Bronco Lost &amp; Found  ·  19</p>
 <aside class="notes">For a desk worker: check one item and 84 percent of reports are resolved; check five and it is 95. The baseline needs twenty checks to reach 70. The curve goes flat at five, the pool ceiling again: more gains need better recall, not a better ranker.</aside>
 
 </div>
@@ -621,7 +624,7 @@
     <p class="caption">Caveat: in Terrier, TF-IDF ties BM25. “BM25 wins” holds for our cosine TF-IDF.</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  19</p>
+<p class="foot">Bronco Lost &amp; Found  ·  20</p>
 <aside class="notes">Two checks. A held-out seed loses under two points, so we are not memorising. And the twelve standard-tokenizer runs through Terrier agree within 0.03, with plain TF identical to four decimals. One caveat: Terrier's TF-IDF is a Robertson model and ties BM25 there, so BM25-beats-TF-IDF is about our cosine implementation.</aside>
 
 </div>
@@ -655,33 +658,23 @@
   <div class="row fragment" data-fragment-index="5" style="gap:32px"><p class="big" style="font-size:64px; width:80px">5</p><p class="step" style="flex:1; font-size:36px">A hand rule gets most of the way</p><p class="tok attr">94.25% with no training</p></div>
   <div class="row fragment" data-fragment-index="6" style="gap:32px"><p class="big" style="font-size:64px; width:80px">6</p><p class="step" style="flex:1; font-size:36px">Recall caps everything</p><p class="tok attr">95.25% in, 95.25% out</p></div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  21</p>
+<p class="foot">Bronco Lost &amp; Found  ·  22</p>
 <aside class="notes">Six takeaways, one click each. The tokenizer matters most. Dates are the strongest single signal. Fancier was worse. The metric picks the model. A hand rule gets most of the way. And recall caps everything: the ranker ends exactly where the candidate pool ends.</aside>
 
 </div>
 </section>
 <section id="thanks" class="dark" data-transition="fade">
-<div class="s" style="justify-content:center; gap:0">
-<div style="display:flex; align-items:center; gap:80px">
-  <div style="flex:1; display:flex; flex-direction:column; gap:28px">
-    <p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
-    <h1 class="rise" style="--i:1; font-size:160px">Thank you.</h1>
-    <p class="big rise" style="--i:2; font-size:88px; color:#E9B427">Questions?</p>
-    <div class="rise" style="--i:3; display:flex; gap:36px; margin-top:20px; align-items:center">
-      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Kesava Swamy Mohana</p>
-      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Menuka Ghalan</p>
-      <p style="font-size:28px; color:#D9CBB8; font-weight:700">Riya Jain</p>
-    </div>
-  </div>
-  <div class="rise" style="--i:2; width:560px; background:#FAF6EF; border-radius:24px; padding:36px; display:flex; flex-direction:column; align-items:center; gap:16px">
-    <img src="img/qr-slides.png" alt="QR code linking to the slides at menukaghalan.github.io/lost-found-ir-slides" style="width:360px; height:360px">
-    <p style="font-size:26px; font-weight:700; color:#2A170B">Scan for the slides</p>
-    <p class="mono" style="font-size:24px; color:#A8720A">menukaghalan.github.io/lost-found-ir-slides</p>
-    <p class="mono" style="font-size:24px; color:#7A6A58">github.com/menukaghalan/lost-found-ir</p>
-  </div>
+<div class="s" style="justify-content:center; gap:36px">
+<p class="eyebrow rise" style="--i:0">Bronco Lost &amp; Found · CS 6821 Information Retrieval</p>
+<h1 class="rise" style="--i:1; font-size:200px">Thank you.</h1>
+<div class="rise" style="--i:2; width:120px; height:4px; background:#E9B427; border-radius:2px"></div>
+<div class="rise" style="--i:3; display:flex; gap:48px; align-items:center">
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Kesava Swamy Mohana</p>
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Menuka Ghalan</p>
+  <p style="font-size:30px; color:#FAF6EF; font-weight:700">Riya Jain</p>
 </div>
-<p class="foot" style="color:#8C7B66">Code, generator, experiments and app in the repo · one command reproduces every number</p>
-<aside class="notes">Thank you. Scan the code for the slides. Everything is in the repository: the generator, the engine, the eight experiments and the app, and one command reproduces every number in this talk. We are happy to take questions.</aside>
+<p class="mono rise" style="--i:4; font-size:30px; color:#E9B427; margin-top:12px">github.com/menukaghalan/lost-found-ir</p>
+<aside class="notes">Thank you. Everything is in the repository: the generator, the engine, the eight experiments and the app, and one command reproduces every number in this talk.</aside>
 
 </div>
 </section>
