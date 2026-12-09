@@ -182,7 +182,32 @@
   </div>
 </div>
 <p class="foot">Bronco Lost &amp; Found  ·  6</p>
-<aside class="notes">Stage two is tuned for recall, because a ranker can only reorder what it is given. Two indexes, union of up to 70 candidates. The true item is in that pool 95.25 percent of the time. Remember the number: it caps everything after it. On ranking functions: BM25 beat our cosine TF-IDF and plain TF, and sweeping BM25's two parameters barely mattered; the whole grid sits between 0.366 and 0.399, with the textbook default within a thousandth of the best.</aside>
+<aside class="notes">Stage two is tuned for recall, because a ranker can only reorder what it is given. Two indexes, union of up to 70 candidates. The true item is in that pool 95.25 percent of the time. Remember the number: it caps everything after it.</aside>
+
+</div>
+</section>
+<section id="weighting" class="alt" data-transition="fade">
+<div class="s">
+<div class="head">
+  <p class="eyebrow">Ranking models</p>
+  <h2>TF, TF-IDF and BM25, all on our own index</h2>
+</div>
+<div style="display:flex; gap:48px; flex:1; align-items:center">
+  <div style="flex:1; display:flex; flex-direction:column; gap:32px">
+    <div class="row rise" style="--i:0"><div class="dot" style="background:#00b894"></div><p class="step"><b>TF</b> · how often</p></div>
+    <div class="row rise" style="--i:1"><div class="dot" style="background:#f47230"></div><p class="step"><b>TF-IDF</b> · how often, how rare</p></div>
+    <div class="row rise" style="--i:2"><div class="dot" style="background:#257DE0"></div><p class="step"><b>BM25</b> · plus saturation and length</p></div>
+    <div class="card hi rise" style="--i:3; padding:28px 36px; gap:4px; margin-top:16px">
+      <p class="num" style="font-size:72px">0.366 – 0.399</p>
+      <p class="label">NDCG@5 across the whole k1 × b grid. Tuning changes nothing.</p>
+    </div>
+  </div>
+  <div class="frame rise" style="--i:2; width:700px; padding:16px">
+    <img src="img/heatmap.png" alt="Heatmap of NDCG@5 over BM25 parameters k1 from 0.5 to 2 and b from 0 to 1; values range from 0.366 to 0.399 and the default k1 1.2, b 0.75 is outlined at 0.398" style="height:540px">
+  </div>
+</div>
+<p class="foot">Bronco Lost &amp; Found  ·  7</p>
+<aside class="notes">Three ranking functions on our own inverted index. TF counts. TF-IDF adds rarity. BM25 adds saturation and length normalisation. Experiment three swept BM25's two parameters: the whole grid sits between 0.366 and 0.399, and the textbook default is within a thousandth of the best.</aside>
 
 </div>
 </section>
@@ -204,7 +229,7 @@
   <tr class="band"><td>LambdaMART</td><td class="r">95.25%</td><td class="r">0.878</td><td class="r">0.839</td></tr>
   <tr class="win"><td>LightGBM binary · chosen for MRR</td><td class="r">95.25%</td><td class="r">0.892</td><td class="r">0.812</td></tr>
 </table>
-<p class="foot">Bronco Lost &amp; Found  ·  7</p>
+<p class="foot">Bronco Lost &amp; Found  ·  8</p>
 <aside class="notes">Words cannot separate two black wallets, so the ranker also sees what is not in the text: impossible dates, recency, a campus map that knows Waldo and Sangren are neighbours, and similar colours. 25 features in four groups. We compared three rankers. LambdaMART wins NDCG because it learns the graded labels; the binary classifier wins MRR because it hunts the one true item. Owners want their item first, so we chose it, and its output is the confidence percentage.</aside>
 
 </div>
@@ -280,7 +305,7 @@
   <p style="left:1221px; top:80px; width:190px; text-align:center; color:#5A4636">held-out collection</p>
   <p style="left:1427px; top:80px; width:190px; text-align:center; color:#5A4636">Terrier cross-check</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  8</p>
+<p class="foot">Bronco Lost &amp; Found  ·  9</p>
 <aside class="notes">Three questions, three metrics. Success at k for owners: is my item in the list at all? MRR for the exact item: how high? NDCG for staff: are the plausible ones ordered well? We also report P, R, F1 and MAP; the precision ceiling is 0.655 because most queries have under five relevant items. Eight experiments, numbered as in the code, and every claim of a difference is backed by a paired randomization test.</aside>
 
 </div>
@@ -349,8 +374,30 @@
     <div class="card hi fragment" data-fragment-index="4" style="gap:6px; padding:28px 32px"><p class="title" style="font-size:30px">Success@1 nearly doubles</p><p class="body" style="font-size:26px">46.5% → 84%. The ranker's real job is ordering.</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  9</p>
-<aside class="notes">The headline, one click per stage. We start under half: the baseline finds the item in the top five for 43 percent of reports. Click: attribute tokens and BM25 take it to 63. Click: the date filter and prior, 78. Click: the ranker, 95.25, exactly the pool's ceiling. One more click: look at the orange line. Success at 1 nearly doubles at the ranking stage, from 46 to 84 percent. Two sanity checks: on a held-out collection with a different seed the ranker still gets 93.5, so we are not memorising; and the twelve standard-tokenizer runs through Terrier agree with our engine within 0.03.</aside>
+<p class="foot">Bronco Lost &amp; Found  ·  10</p>
+<aside class="notes">The headline, one click per stage. We start under half: the baseline finds the item in the top five for 43 percent of reports. Click: attribute tokens and BM25 take it to 63. Click: the date filter and prior, 78. Click: the ranker, 95.25, exactly the pool's ceiling. One more click: look at the orange line. Success at 1 nearly doubles at the ranking stage, from 46 to 84 percent. </aside>
+
+</div>
+</section>
+<section id="sanity" data-transition="fade">
+<div class="s" style="gap:32px">
+<div class="head">
+  <p class="eyebrow">E7 + E8 · sanity checks</p>
+  <h2>A held-out seed and Terrier both agree</h2>
+</div>
+<div style="display:flex; gap:48px; flex:1; align-items:center">
+  <div style="flex:1; display:flex; flex-direction:column; gap:40px">
+    <div class="kpi rise" style="--i:0"><p class="big count" style="font-size:96px">93.5%</p><p class="label">Success@5 on a held-out collection, ranker trained on the main one (vs. 95.25%)</p></div>
+    <div class="kpi rise" style="--i:1"><p class="big" style="font-size:96px">≤ 0.03</p><p class="label">NDCG@5 gap between Terrier and our engine, all 12 standard-tokenizer runs</p></div>
+    <div class="kpi rise" style="--i:2"><p class="big" style="font-size:96px">0.1622 = 0.1622</p><p class="label">plain TF, identical to four decimals</p></div>
+  </div>
+  <div class="frame rise" style="--i:2; width:620px; padding:16px">
+    <img src="img/terrier.png" alt="Scatter plot of NDCG@5 in Terrier versus our engine for 12 standard-tokenizer configurations; all points lie within a plus or minus 0.03 band of the diagonal, TF-IDF points below it and BM25 points above it" style="height:460px">
+    <p class="caption">12 standard-tokenizer runs, Terrier vs our engine</p>
+  </div>
+</div>
+<p class="foot">Bronco Lost &amp; Found  ·  11</p>
+<aside class="notes">Two sanity checks, fifteen seconds. A held-out collection with a different seed still gives 93.5, so we are not memorising. And the same twelve configurations run through Terrier agree with our own engine within 0.03, with plain TF identical to four decimals.</aside>
 
 </div>
 </section>
@@ -371,7 +418,7 @@
     <div class="row fragment" data-fragment-index="4"><div class="dot" style="background:#257DE0"></div><p class="step"><b>BM25</b> &gt; TF-IDF &gt; TF</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  10</p>
+<p class="foot">Bronco Lost &amp; Found  ·  12</p>
 <aside class="notes">The full grid the course asked for. Each row is a tokenizer and text setting; the markers are the models. Click: the attribute-aware block sits far right, a tenth of NDCG. Click: stopword rows sit right of kept rows, most for TF. Click: stemming rows are indistinguishable from their neighbours. Click: BM25 is rightmost in almost every row.</aside>
 
 </div>
@@ -411,7 +458,7 @@
     <p class="small fragment" data-fragment-index="2">NDCG@5 · each step p &lt; 0.001</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  11</p>
+<p class="foot">Bronco Lost &amp; Found  ·  13</p>
 <aside class="notes">A sceptical question: is the tokenizer understanding vocabulary, or just matching dates? We withheld the DATE token. Click: vocabulary alone adds 0.05. Click: exact dates add another 0.05. Half and half, both significant.</aside>
 
 </div>
@@ -449,7 +496,7 @@
     <p class="body">Found before it was lost? Impossible, dropped. Found soon after? Boosted.</p>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  12</p>
+<p class="foot">Bronco Lost &amp; Found  ·  14</p>
 <aside class="notes">Two experiments, one lesson. Start from the attribute-aware BM25 at 0.398. Click: we tried the classic move, pseudo-relevance feedback with RM3, in three settings, and every one of them made things worse, because in a collection full of look-alikes the feedback terms belong to other people's items. Click: simply using the date, dropping impossible candidates and boosting recent ones, added 0.14. More signal beat more words.</aside>
 
 </div>
@@ -474,7 +521,7 @@
   <p class="big" style="font-size:72px">−0.164</p><p class="step">without dates</p>
   <p class="big" style="font-size:72px; margin-left:40px">±0.00</p><p class="step">without <i>any</i> text score</p>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  13</p>
+<p class="foot">Bronco Lost &amp; Found  ·  15</p>
 <aside class="notes">Two features carry two-thirds of the gain: date decay and the count of conflicts. Remove the date features and NDCG drops by 0.164. Remove every lexical feature and nothing changes. Text still builds the candidate pool; it just adds little ranking information once the model knows the dates and conflicts.</aside>
 
 </div>
@@ -494,7 +541,7 @@
     <div class="kpi rise" style="--i:2"><p class="big">5</p><p class="label">items resolve 95%, then the curve is flat</p></div>
   </div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  14</p>
+<p class="foot">Bronco Lost &amp; Found  ·  16</p>
 <aside class="notes">For a desk worker: check one item and 84 percent of reports are resolved; check five and it is 95. The baseline needs twenty checks to reach 70. The curve goes flat at five, the pool ceiling again: more gains need better recall, not a better ranker.</aside>
 
 </div>
@@ -528,7 +575,7 @@
   <div class="row fragment" data-fragment-index="2" style="gap:32px"><p class="big" style="font-size:64px; width:80px">5</p><p class="step" style="flex:1; font-size:36px">A hand rule gets most of the way</p><p class="tok attr">94.25% with no training</p></div>
   <div class="row fragment" data-fragment-index="2" style="gap:32px"><p class="big" style="font-size:64px; width:80px">6</p><p class="step" style="flex:1; font-size:36px">Recall caps everything</p><p class="tok attr">95.25% in, 95.25% out</p></div>
 </div>
-<p class="foot">Bronco Lost &amp; Found  ·  16</p>
+<p class="foot">Bronco Lost &amp; Found  ·  18</p>
 <aside class="notes">Six takeaways, two clicks. Number five deserves a word: a hand rule, fewest conflicts then closest date, already finds the item 94 percent of the time; the learned ranker's real contribution is ordering, lifting the exact item to first place for 84 percent of owners instead of 72. The tokenizer matters most. Dates are the strongest single signal. Fancier was worse. The metric picks the model. A hand rule gets most of the way. And recall caps everything: the ranker ends exactly where the candidate pool ends.</aside>
 
 </div>
@@ -545,6 +592,20 @@
 </div>
 <p class="mono rise" style="--i:4; font-size:30px; color:#E9B427; margin-top:12px">github.com/menukaghalan/lost-found-ir</p>
 <aside class="notes">Thank you. Everything is in the repository: the generator, the engine, the eight experiments and the app, and one command reproduces every number in this talk.</aside>
+
+</div>
+</section>
+<section id="architecture" class="alt" data-transition="fade">
+<div class="s" style="gap:24px">
+<div class="head">
+  <p class="eyebrow">Appendix</p>
+  <h2>System architecture</h2>
+</div>
+<div class="frame rise" style="--i:0; padding:16px; align-items:center; flex:1; justify-content:center">
+  <img src="img/architecture.png" alt="Architecture diagram in three bands. Online: owner, finder, staff and API clients talk to a Flask web app whose routes call the lfir matching engine (analysis, engine, campus and ranker modules), an SQLite database, photo uploads and alerts. Offline: a data generator produces 2,000 found and 400 lost items, run_experiments.py runs E1 to E7 with cross-validation and a held-out test, and writes the trained ranker. Ship: GitHub, GitHub Actions CI with 24 tests, a Docker image, and a public Render deployment." style="height:620px; width:auto; max-width:100%">
+</div>
+<p class="foot">Bronco Lost &amp; Found  ·  20</p>
+<aside class="notes">Appendix, not presented. The full system: the live Flask app and its routes, the matching engine it calls, the offline data and experiment pipeline that trains the ranker, and how it ships.</aside>
 
 </div>
 </section>
